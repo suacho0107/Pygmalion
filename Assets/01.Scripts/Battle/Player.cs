@@ -67,6 +67,8 @@ public class Player : MonoBehaviour
 
     public IEnumerator Attack(Part part)
     {
+        battleManager.lastAttackedPart = part.partType;
+
         battleUI.ResetUI();
 
         battleSFX.Play(battleSFX.playerAttack);

@@ -9,7 +9,7 @@ public abstract class Enemy : MonoBehaviour
 {
     #region References
     [Header("References")]
-    [SerializeField] private BattleManager battleManager;
+    [SerializeField] protected BattleManager battleManager;
     [SerializeField] protected BattleUI battleUI;
     [SerializeField] protected BattleSFX battleSFX;
     [SerializeField] protected Player player;

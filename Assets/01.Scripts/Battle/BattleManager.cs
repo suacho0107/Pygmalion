@@ -40,7 +40,9 @@ public class BattleManager : MonoBehaviour
     private bool _enter1st;
     private bool _enterFight;
     #endregion
-#endregion
+
+    public PartType? lastAttackedPart; //돌고래
+    #endregion
 
     #region State
     public State state;
@@ -173,10 +175,10 @@ public class BattleManager : MonoBehaviour
             //enemy = Melpomene.GetComponent<Enemy>();
             //BikeCouple.SetActive(true);
             //enemy = BikeCouple.GetComponent<Enemy>();
-            LyingFace.SetActive(true);
-            enemy = LyingFace.GetComponent<Enemy>();
-            //Dolphin.SetActive(true);
-            //enemy = Dolphin.GetComponent<Enemy>();
+            //LyingFace.SetActive(true);
+            //enemy = LyingFace.GetComponent<Enemy>();
+            Dolphin.SetActive(true);
+            enemy = Dolphin.GetComponent<Enemy>();
 
             playerPos.nextPosition = new Vector3(-2.55f, 11.5f, 0f);
             playerPos.isChecked = true;
