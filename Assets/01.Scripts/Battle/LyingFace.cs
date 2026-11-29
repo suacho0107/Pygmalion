@@ -14,20 +14,21 @@ public class LyingFace : Enemy //누워 있는 얼굴
     {
         ResetSkill();
 
-        AddSkill(20f, Stare, !IsPartDestroyed(PartType.Eye));
-        AddSkill(20f, Curse, !IsPartDestroyed(PartType.Mouth));
+        AddSkill(0.2f, Stare, !IsPartDestroyed(PartType.Eye));
+        AddSkill(0.2f, Curse, !IsPartDestroyed(PartType.Mouth));
 
         if (IsPartDestroyed(PartType.Head) && !IsPartDestroyed(PartType.Eye))
         {
             Glare();
         }
-        else if (skills.Count > 0)
+        else
         {
-            RandomSkill();
-        }
-        else if (!IsPartDestroyed(PartType.Hand))
-        {
-            Parry();
+            RandomSkill(SkillSelectionType.Probability);
+
+            if (skills.Count == 0 && !IsPartDestroyed(PartType.Hand))
+            {
+                Parry();
+            }
         }
 
         yield return null;

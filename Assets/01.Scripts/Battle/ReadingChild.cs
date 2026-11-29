@@ -28,7 +28,7 @@ public class ReadingChild : Enemy //책을 읽는 아이
         }
         else //if (skills.Count > 0)
         {
-            RandomSkill();
+            RandomSkill(SkillSelectionType.Weight);
         }
 
         yield return null;

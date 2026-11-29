@@ -32,20 +32,25 @@ public abstract class Enemy : MonoBehaviour
     #endregion
 
     #region Skill System
+    protected enum SkillSelectionType
+    {
+        Probability,
+        Weight
+    }
+
     protected class SkillEntry
     {
-        public float weight;
+        public float value;
         public Action skill;
 
-        public SkillEntry(float weight, Action skill)
+        public SkillEntry(float value, Action skill)
         {
-            this.weight = weight;
+            this.value = value;
             this.skill = skill;
         }
     }
 
     [Header("Skill System")]
-    //protected List<Action> skills = new();
     protected List<SkillEntry> skills = new();
 
     protected float increaseAttackPower = 1.0f;
@@ -156,53 +161,70 @@ public abstract class Enemy : MonoBehaviour
     #region Skill Logic
     protected abstract IEnumerator EnemySkill();
 
-    protected void AddSkill(float weight, Action skill, bool partAlive)
+    protected void AddSkill(float value, Action skill, bool partAlive)
     {
-        if (!partAlive)
+        if (!partAlive || value <= 0f)
         {
             return;
         }
 
-        if (weight <= 0f)
-        {
-            return;
-        }
-
-        skills.Add(new SkillEntry(weight, skill));
+        skills.Add(new SkillEntry(value, skill));
     }
-    protected void RandomSkill()
+
+    protected void RandomSkill(SkillSelectionType type)
     {
         if (skills.Count == 0)
         {
             return;
         }
 
-        // 현재 살아있는 스킬들의 전체 가중치
-        float totalWeight = 0f;
+        switch (type)
+        {
+            case SkillSelectionType.Probability:
+                RandomProbabilitySkill();
+                break;
 
+            case SkillSelectionType.Weight:
+                RandomWeightSkill();
+                break;
+        }
+    }
+
+    // 확률 기반
+    protected void RandomProbabilitySkill()
+    {
+        List<SkillEntry> availableSkills = new();
+
+        // 각 스킬의 발동 확률 개별 판정
         foreach (SkillEntry skill in skills)
         {
-            totalWeight += skill.weight;
+            if (Random.value <= skill.value)
+            {
+                availableSkills.Add(skill);
+            }
         }
 
-        if (totalWeight <= 0f)
+        skills.Clear();
+        skills.AddRange(availableSkills);
+
+        if (skills.Count == 0)
         {
             return;
         }
 
-        // 0 ~ totalWeight 사이에서 랜덤 선택
-        float randomValue = Random.Range(0f, totalWeight);
+        skills[Random.Range(0, skills.Count)].skill();
 
-        foreach (SkillEntry skill in skills)
-        {
-            randomValue -= skill.weight;
+        //// 발동에 성공한 스킬이 없다면 종료
+        //if (availableSkills.Count == 0)
+        //{
+        //    return;
+        //}
 
-            if (randomValue <= 0f)
-            {
-                skill.skill();
-                return;
-            }
-        }
+        //// 성공한 스킬 중 하나만 선택
+        //SkillEntry selectedSkill =
+        //    availableSkills[Random.Range(0, availableSkills.Count)];
+
+        //selectedSkill.skill();
     }
 
     //protected void AddSkill(float? probability, Action skill, bool partAlive)
@@ -231,6 +253,38 @@ public abstract class Enemy : MonoBehaviour
 
     //    skills[Random.Range(0, skills.Count)]();
     //}
+
+    // 가중치 기반
+    protected void RandomWeightSkill()
+    {
+
+        // 현재 살아있는 스킬들의 전체 가중치
+        float totalWeight = 0f;
+
+        foreach (SkillEntry skill in skills)
+        {
+            totalWeight += skill.value;
+        }
+
+        if (totalWeight <= 0f)
+        {
+            return;
+        }
+
+        // 0 ~ totalWeight 사이에서 랜덤 선택
+        float randomValue = Random.Range(0f, totalWeight);
+
+        foreach (SkillEntry skill in skills)
+        {
+            randomValue -= skill.value;
+
+            if (randomValue <= 0f)
+            {
+                skill.skill();
+                return;
+            }
+        }
+    }
 
     protected void ResetSkill()
     {
