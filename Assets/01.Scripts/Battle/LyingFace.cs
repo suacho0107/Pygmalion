@@ -23,9 +23,9 @@ public class LyingFace : Enemy //누워 있는 얼굴
         }
         else
         {
-            RandomSkill(SkillSelectionType.Probability);
+            Debug.Log($"Skills Count: {skills.Count}");
 
-            if (skills.Count == 0 && !IsPartDestroyed(PartType.Hand))
+            if (!RandomProbabilitySkill() && !IsPartDestroyed(PartType.Hand))
             {
                 Parry();
             }

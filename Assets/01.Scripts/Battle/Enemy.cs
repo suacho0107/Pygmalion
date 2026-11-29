@@ -191,41 +191,65 @@ public abstract class Enemy : MonoBehaviour
     }
 
     // 확률 기반
-    protected void RandomProbabilitySkill()
+    protected bool RandomProbabilitySkill()
     {
-        List<SkillEntry> availableSkills = new();
+        if (skills.Count == 0)
+        {
+            return false;
+        }
 
-        // 각 스킬의 발동 확률 개별 판정
+        float randomValue = Random.value;
+        float cumulativeProbability = 0f;
+
         foreach (SkillEntry skill in skills)
         {
-            if (Random.value <= skill.value)
+            cumulativeProbability += skill.value;
+
+            if (randomValue <= cumulativeProbability)
             {
-                availableSkills.Add(skill);
+                skill.skill();
+                return true;
             }
         }
 
-        skills.Clear();
-        skills.AddRange(availableSkills);
-
-        if (skills.Count == 0)
-        {
-            return;
-        }
-
-        skills[Random.Range(0, skills.Count)].skill();
-
-        //// 발동에 성공한 스킬이 없다면 종료
-        //if (availableSkills.Count == 0)
-        //{
-        //    return;
-        //}
-
-        //// 성공한 스킬 중 하나만 선택
-        //SkillEntry selectedSkill =
-        //    availableSkills[Random.Range(0, availableSkills.Count)];
-
-        //selectedSkill.skill();
+        return false;
     }
+
+    //protected void RandomProbabilitySkill()
+    //{
+    //    List<SkillEntry> availableSkills = new();
+
+    //    // 각 스킬의 발동 확률 개별 판정
+    //    foreach (SkillEntry skill in skills)
+    //    {
+    //        if (Random.value <= skill.value)
+    //        {
+    //            availableSkills.Add(skill);
+    //        }
+    //    }
+
+    //    skills.Clear();
+    //    skills.AddRange(availableSkills);
+
+    //    if (skills.Count == 0)
+    //    {
+    //        return;
+    //    }
+
+    //    skills[Random.Range(0, skills.Count)].skill();
+
+    //    //// 발동에 성공한 스킬이 없다면 종료
+    //    //if (availableSkills.Count == 0)
+    //    //{
+    //    //    return;
+    //    //}
+
+    //    //// 성공한 스킬 중 하나만 선택
+    //    //SkillEntry selectedSkill =
+    //    //    availableSkills[Random.Range(0, availableSkills.Count)];
+
+    //    //selectedSkill.skill();
+    //}
 
     //protected void AddSkill(float? probability, Action skill, bool partAlive)
     //{
@@ -255,7 +279,7 @@ public abstract class Enemy : MonoBehaviour
     //}
 
     // 가중치 기반
-    protected void RandomWeightSkill()
+    protected bool RandomWeightSkill()
     {
 
         // 현재 살아있는 스킬들의 전체 가중치
@@ -268,7 +292,7 @@ public abstract class Enemy : MonoBehaviour
 
         if (totalWeight <= 0f)
         {
-            return;
+            return false;
         }
 
         // 0 ~ totalWeight 사이에서 랜덤 선택
@@ -281,9 +305,11 @@ public abstract class Enemy : MonoBehaviour
             if (randomValue <= 0f)
             {
                 skill.skill();
-                return;
+                return true;
             }
         }
+
+        return false;
     }
 
     protected void ResetSkill()

@@ -812,6 +812,8 @@ public class BattleUI : MonoBehaviour
             EnemyType.ReadingChild => "책을 읽는 아이",
             EnemyType.Melpomene => "멜포메네",
             EnemyType.BikeCouple => "자전거 타는 연인",
+            EnemyType.LyingFace => "누워 있는 얼굴",
+            EnemyType.Dolphin => "돌고래",
             _ => enemy.name
         };
     }
