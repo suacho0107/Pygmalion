@@ -72,17 +72,22 @@ public class TutorialController : MonoBehaviour
             playerPosition.nextPosition = nextPos;
             playerPosition.isChecked = true;// (임시)데모 씬으로 전환
 
-            if (UIManager.u_instance.stageIndex == 2)
+            string destination = nextSceneName;
+            int stageIndex = UIManager.u_instance.stageIndex;
+            if (stageIndex == 2 && SceneManager.GetActiveScene().name == "Monologue_Ready")
             {
-                nextSceneName = "Demo_End";
-                UIManager.u_instance.stageIndex++;
+                destination = "Company_LobbyTuto-3";
             }
-            else if (UIManager.u_instance.stageIndex == 3)
+            else if (stageIndex == 3)
             {
-                nextSceneName = "Start";
+                destination = "Demo_End";
+            }
+            else if (stageIndex == 4)
+            {
+                destination = "Start";
             }
 
-            SceneManager.LoadScene(nextSceneName);
+            SceneManager.LoadScene(destination);
         }
     }
 }
