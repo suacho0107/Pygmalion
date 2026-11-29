@@ -112,7 +112,7 @@ public class VendingMachineUI : MonoBehaviour
 
             if (item == null)
             {
-                Debug.LogWarning("��ϵ��� ���� ��ǰ ID: " + product.itemID);
+                Debug.LogWarning("등록되지 않은 상품 ID: " + product.itemID);
                 continue;
             }
 
@@ -234,7 +234,7 @@ public class VendingMachineUI : MonoBehaviour
 
         if (wallet.currency < price)
         {
-            descriptionText.text = "�ʹ� ��Դϴ�.";
+            descriptionText.text = "너무 비쌉니다.";
             return;
         }
 
@@ -242,14 +242,14 @@ public class VendingMachineUI : MonoBehaviour
 
         if (!added)
         {
-            descriptionText.text = "�������� �߰��� �� �����ϴ�. �κ��丮�� Ȯ���ϼ���.";
+            descriptionText.text = "아이템을 추가할 수 없습니다. 인벤토리를 확인하세요.";
             return;
         }
 
         wallet.AddCurrency(-price);
         PlayerPrefs.Save();
 
-        descriptionText.text = item.itemName + "���� �Ϸ�.";
+        descriptionText.text = item.itemName + "구매 완료.";
     }
 
     public bool VMOpen()
