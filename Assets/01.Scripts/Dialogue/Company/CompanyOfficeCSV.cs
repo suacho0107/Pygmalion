@@ -27,7 +27,8 @@ public class CompanyOfficeCSV : MonoBehaviour
                 npcs[0].dialogueFileName = npcs[0].dialogueFiles[npcs[0].currentIndex];
                 npcs[0].selectFileName = npcs[0].selectFiles[npcs[0].currentIndex];
             }
-            else if (SceneManager.GetActiveScene().name == "Company_Office-2")
+            else if (SceneManager.GetActiveScene().name == "Company_Office-2"
+                  || SceneManager.GetActiveScene().name == "Company_Office-3")
             {
                 npcs[0].dialogueFiles = new string[] { "request1_dialogue", "Office-Day2-request1_dialogue" };
                 npcs[0].selectFiles = new string[] { "", "" };
