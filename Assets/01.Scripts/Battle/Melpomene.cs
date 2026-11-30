@@ -40,7 +40,7 @@ public class Melpomene : Enemy //멜포메네
             // 최초 1회만
             if (canNarrative[part] && !narrativeActivated[part] && !IsPartDestroyed(part))
             {
-                if(Random.value < 0.4f)
+                if(Random.value <= 0.4f)
                 {
                     yield return StartCoroutine(Narrative(part));
                 }
@@ -75,7 +75,7 @@ public class Melpomene : Enemy //멜포메네
         }
         else if (skills.Count > 0)
         {
-            RandomSkill();
+            RandomSkill(SkillSelectionType.Weight);
         }
 
         //isConfused

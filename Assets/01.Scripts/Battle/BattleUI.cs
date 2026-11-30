@@ -16,6 +16,7 @@ public class BattleUI : MonoBehaviour
     public Image background;
     public Sprite museumBackground;
     public Sprite libraryBackGround;
+    public Sprite parkBackground;
     #endregion
 
     #region Dialogue UI
@@ -759,6 +760,10 @@ public class BattleUI : MonoBehaviour
             case 1: //도서관
                 background.sprite = libraryBackGround;
                 break;
+
+            case 2: //공원
+                background.sprite = parkBackground;
+                break;
         }
     }
     #endregion
@@ -807,6 +812,8 @@ public class BattleUI : MonoBehaviour
             EnemyType.ReadingChild => "책을 읽는 아이",
             EnemyType.Melpomene => "멜포메네",
             EnemyType.BikeCouple => "자전거 타는 연인",
+            EnemyType.LyingFace => "누워 있는 얼굴",
+            EnemyType.Dolphin => "돌고래",
             _ => enemy.name
         };
     }
@@ -832,6 +839,17 @@ public class BattleUI : MonoBehaviour
             PartType.WArm => "여자의 팔",
             PartType.MLeg => "남자의 다리",
             PartType.WLeg => "여자의 다리",
+
+            //돌고래
+            PartType.ThirdHead => "3층 돌고래의 머리",
+            PartType.ThirdFin => "3층 돌고래의 지느러미",
+            PartType.ThirdTail => "3층 돌고래의 꼬리",
+            PartType.SecondHead => "2층 돌고래의 머리",
+            PartType.SecondFin => "2층 돌고래의 지느러미",
+            PartType.SecondTail => "2층 돌고래의 꼬리",
+            PartType.FirstHead => "1층 돌고래의 머리",
+            PartType.FirstFin => "1층 돌고래의 지느러미",
+            PartType.FirstTail => "3층 돌고래의 꼬리",
 
             //누워 있는 얼굴
             PartType.Eye => "눈",

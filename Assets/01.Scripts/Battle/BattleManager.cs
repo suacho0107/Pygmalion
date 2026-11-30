@@ -25,6 +25,7 @@ public class BattleManager : MonoBehaviour
     public GameObject Melpomene;
     public GameObject BikeCouple;
     public GameObject LyingFace;
+    public GameObject Dolphin;
     #endregion
 
     #region Player Position
@@ -39,7 +40,9 @@ public class BattleManager : MonoBehaviour
     private bool _enter1st;
     private bool _enterFight;
     #endregion
-#endregion
+
+    public PartType? lastAttackedPart; //돌고래
+    #endregion
 
     #region State
     public State state;
@@ -147,6 +150,18 @@ public class BattleManager : MonoBehaviour
                     enemy = BikeCouple.GetComponent<Enemy>();
                     //playerPos.nextPosition = new Vector3();
                     break;
+
+                case EnemyType.LyingFace:
+                    LyingFace.SetActive(true);
+                    enemy = LyingFace.GetComponent<Enemy>();
+                    //playerPos.nextPosition = new Vector3();
+                    break;
+
+                case EnemyType.Dolphin:
+                    Dolphin.SetActive(true);
+                    enemy = Dolphin.GetComponent<Enemy>();
+                    //playerPos.nextPosition = new Vector3();
+                    break;
             }
             playerPos.isChecked = true;
         }
@@ -158,12 +173,15 @@ public class BattleManager : MonoBehaviour
             //enemy = ReadingChild.GetComponent<Enemy>();
             //Melpomene.SetActive(true);
             //enemy = Melpomene.GetComponent<Enemy>();
-            BikeCouple.SetActive(true);
-            enemy = BikeCouple.GetComponent<Enemy>();
+            //BikeCouple.SetActive(true);
+            //enemy = BikeCouple.GetComponent<Enemy>();
+            //Dolphin.SetActive(true);
+            //enemy = Dolphin.GetComponent<Enemy>();
+            LyingFace.SetActive(true);
+            enemy = LyingFace.GetComponent<Enemy>();
 
             playerPos.nextPosition = new Vector3(-2.55f, 11.5f, 0f);
             playerPos.isChecked = true;
-
         }
     }
 

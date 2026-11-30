@@ -14,27 +14,27 @@ public class LyingFace : Enemy //누워 있는 얼굴
     {
         ResetSkill();
 
-        AddSkill(20f, Stare, !IsPartDestroyed(PartType.Eye));
-        AddSkill(20f, Curse, !IsPartDestroyed(PartType.Mouth));
+        AddSkill(0.2f, Stare, !IsPartDestroyed(PartType.Eye));
+        AddSkill(0.2f, Curse, !IsPartDestroyed(PartType.Mouth));
 
         if (IsPartDestroyed(PartType.Head) && !IsPartDestroyed(PartType.Eye))
         {
             Glare();
         }
-        else if (skills.Count > 0)
+        else
         {
-            RandomSkill();
-        }
-        else if (!IsPartDestroyed(PartType.Hand))
-        {
-            Parry();
+            Debug.Log($"Skills Count: {skills.Count}");
+
+            if (!RandomProbabilitySkill() && !IsPartDestroyed(PartType.Hand))
+            {
+                Parry();
+            }
         }
 
         yield return null;
     }
 
     #region LyingFace_Skills
-
     private void Stare() //가만히 노려보기
     {
         StartCoroutine(battleUI.TypeWriter("조각상이 당신을 가만히 노려봅니다.\n당신의 마음속에 불쾌한 감정이 싹틉니다."));
@@ -64,7 +64,5 @@ public class LyingFace : Enemy //누워 있는 얼굴
 
         Deal(25);
     }
-
     #endregion
-
 }

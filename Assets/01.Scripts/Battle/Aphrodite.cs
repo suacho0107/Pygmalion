@@ -15,14 +15,10 @@ public class Aphrodite : Enemy //아프로디테
     {
         ResetSkill();
 
-        AddSkill(20f, Charm, !IsPartDestroyed(PartType.Head));
-        AddSkill(20f, Dance, !IsPartDestroyed(PartType.Body));
+        AddSkill(0.2f, Charm, !IsPartDestroyed(PartType.Head));
+        AddSkill(0.2f, Dance, !IsPartDestroyed(PartType.Body));
 
-        if (skills.Count > 0)
-        {
-            RandomSkill();
-        }
-        else if (!IsPartDestroyed(PartType.LArm))
+        if (!RandomProbabilitySkill() && !IsPartDestroyed(PartType.LArm))
         {
             ThrowApple();
         }
